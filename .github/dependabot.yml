@@ -1,12 +1,17 @@
+# One grouped pull request a week per ecosystem, instead of one per package.
 version: 2
 updates:
-- package-ecosystem: bundler
-  directory: "/tree"
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 10
-- package-ecosystem: github-actions
-  directory: "/"
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 10
+  - package-ecosystem: bundler
+    directory: "/tree"
+    schedule:
+      interval: weekly
+    groups:
+      bundler:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
